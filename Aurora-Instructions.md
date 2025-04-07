@@ -1,0 +1,112 @@
+# Using ACCLAiM on ANL Aurora
+
+Argonne's Aurora supercomputer is the main target platform for ACCLAiM. If you run into any issues while following these instructions, please let us know!
+
+## Prerequisites
+
+If you have not already, please first consult the repository's README to familiarize yourself with this software.
+
+### Python
+
+To install ACCLAiM's Python dependencies on Aurora, we recommend setting up a local virtual environment.
+For example, you can go to ACCLAiM's root directory and run `python3 -m venv .venv` to setup a virtual environment using `pip`.
+To use the virtual environment, activate it (`source .venv/bin/activate`) and install the required packages listed in the README (`pip install -r requirements.txt`).
+
+### MPICH
+MPICH is the default MPI implementation on Aurora, so you do not have to build/install it separately.
+If you wish to do so anyways, please follow the instructions found [here](https://github.com/pmodels/mpich/wiki/Using-MPICH-on-Aurora@ALCF).
+You can find the path of the default installation by querying the system, e.g., `which mpicc`. 
+
+### MPIEXEC
+Aurora uses the `mpiexec` provided by Cray's PALS package. Its path can be found by querying the system, e.g., `which mpiexec`.
+
+## CPU Collective Tuning
+
+Aurora's setup script works out-of-the-box for CPU tuning on Aurora.
+
+### Setup
+
+Ensure that the dependencies are loaded in your environment, then run `setup.py`:
+```
+python3 setup.py path/to/mpich/install aurora --launcher_path path/to/mpiexec
+```
+Note that the path to `mpiexec` must be provided separately because does not use the `mpiexec` provided by MPICH.
+
+### Examples
+
+Once setup is complete, examples for how to use ACCLAiM on Aurora are provided in the main README and repeated here:
+
+Tuning MPI_Allreduce on ANL Aurora:
+```
+NNODES=`wc -l < $PBS_NODEFILE`
+PPN=12
+PROCS=$(($NNODES * $PPN))
+
+APP_DIR=$(pwd)
+ACCLAIM_PATH=path/to/acclaim
+
+cd $ACCLAIM_PATH
+mkdir -p tuning_jsons
+
+save_file_path=${ACCLAIM_PATH}/tuning_jsons/${PBS_JOBID}.json
+make gen_config_single N=$NNODES PPN=$PPN MSG_SIZE=1048576 COLLECTIVE="allreduce" SAVE_FILE="${save_file_path}"
+
+cd $APP_DIR
+mpiexec \
+    -n $PROCS \
+    -ppn $PPN \
+    -genv MPIR_CVAR_COLL_SELECTION_TUNING_JSON_FILE=${save_file_path} \
+    ...
+```
+
+Tuning MPI_Allreduce and MPI_Bcast on ANL Aurora:
+```
+NNODES=`wc -l < $PBS_NODEFILE`
+PPN=12
+PROCS=$(($NNODES * $PPN))
+
+APP_DIR=$(pwd)
+ACCLAIM_PATH=path/to/acclaim
+
+cd $ACCLAIM_PATH
+mkdir -p tuning_jsons
+
+save_file_path=${ACCLAIM_PATH}/tuning_jsons/${PBS_JOBID}.json
+make gen_config_multiple N=$NNODES PPN=$PPN MSG_SIZE=1048576 COLLECTIVE_LIST="allreduce,bcast" SAVE_FILE="${save_file_path}"
+
+cd $APP_DIR
+mpiexec \
+    -n $PROCS \
+    -ppn $PPN \
+    -genv MPIR_CVAR_COLL_SELECTION_TUNING_JSON_FILE=${save_file_path} \
+    ...
+```
+
+Tuning all collectives on ANL Aurora:
+```
+NNODES=`wc -l < $PBS_NODEFILE`
+PPN=12
+PROCS=$(($NNODES * $PPN))
+
+APP_DIR=$(pwd)
+ACCLAIM_PATH=path/to/acclaim
+
+cd $ACCLAIM_PATH
+mkdir -p tuning_jsons
+
+save_file_path=${ACCLAIM_PATH}/tuning_jsons/${PBS_JOBID}.json
+make gen_config_all N=$NNODES PPN=$PPN MSG_SIZE=1048576 SAVE_FILE="${save_file_path}"
+
+cd $APP_DIR
+mpiexec \
+    -n $PROCS \
+    -ppn $PPN \
+    -genv MPIR_CVAR_COLL_SELECTION_TUNING_JSON_FILE=${save_file_path} \
+    ...
+```
+
+## GPU Collective Tuning
+
+At this time, we recommend tuning GPU-based applications using the CPU tuner.
+While not optimal, GPU-based tuning requires a customized OSU microbenchmarks source because they do not compile out-of-the-box on Aurora.
+We are working to provide automatic support for GPU tuning on Aurora. Please come back soon, and let us know if this feature is important to you!
