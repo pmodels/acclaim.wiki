@@ -107,6 +107,11 @@ mpiexec \
 
 ## GPU Collective Tuning
 
-At this time, we recommend tuning GPU-based applications using the CPU tuner.
-While not optimal, GPU-based tuning requires a customized OSU microbenchmarks source because they do not compile out-of-the-box on Aurora.
-We are working to provide automatic support for GPU tuning on Aurora. Please come back soon, and let us know if this feature is important to you!
+GPU-based tuning on Aurora is now supported out-of-the-box!
+The only change compared to CPU-based tuning is setting the system name as `aurora_xpu` instead of `aurora` when invoking `setup.py`.
+For example:
+```
+python3 setup.py path/to/mpich/install aurora_xpu --launcher_path path/to/mpiexec
+```
+
+Happy tuning!
