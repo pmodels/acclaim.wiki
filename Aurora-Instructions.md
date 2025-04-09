@@ -8,14 +8,23 @@ If you have not already, please first consult the repository's README to familia
 
 ### Python
 
+ACCLAiM has been tested on Aurora with recent Python3 versions.
+
+We recommend loading Python using the module system, such as:
+```
+module load python/3.10.13
+```
 To install ACCLAiM's Python dependencies on Aurora, we recommend setting up a local virtual environment.
 For example, you can go to ACCLAiM's root directory and run `python3 -m venv .venv` to setup a virtual environment using `pip`.
 To use the virtual environment, activate it (`source .venv/bin/activate`) and install the required packages listed in the README (`pip install -r requirements.txt`).
 
+After setting up a virtual environment, 
+
 ### MPICH
 MPICH is the default MPI implementation on Aurora, so you do not have to build/install it separately.
 If you wish to do so anyways, please follow the instructions found [here](https://github.com/pmodels/mpich/wiki/Using-MPICH-on-Aurora@ALCF).
-You can find the path of the default installation by querying the system, e.g., `which mpicc`. 
+The default environment on Aurora, the path to the default MPICH implementation is stored in MPICH_ROOT.
+You can also find the path of the default installation by querying the system, e.g., `which mpicc`. 
 
 ### MPIEXEC
 Aurora uses the `mpiexec` provided by Cray's PALS package. Its path can be found by querying the system, e.g., `which mpiexec`.
@@ -28,7 +37,7 @@ Aurora's setup script works out-of-the-box for CPU tuning on Aurora.
 
 Ensure that the dependencies are loaded in your environment, then run `setup.py`:
 ```
-python3 setup.py path/to/mpich/install aurora --launcher_path path/to/mpiexec
+python3 setup.py $MPICH_ROOT aurora --launcher_path $(which mpiexec)
 ```
 Note that the path to `mpiexec` must be provided separately because does not use the `mpiexec` provided by MPICH.
 
@@ -111,7 +120,7 @@ GPU-based tuning on Aurora is now supported out-of-the-box!
 The only change compared to CPU-based tuning is setting the system name as `aurora_xpu` instead of `aurora` when invoking `setup.py`.
 For example:
 ```
-python3 setup.py path/to/mpich/install aurora_xpu --launcher_path path/to/mpiexec
+python3 setup.py $MPICH_ROOT aurora_xpu --launcher_path $(which mpiexec)
 ```
 
 Happy tuning!
