@@ -29,13 +29,20 @@ You can also find the path of the default installation by querying the system, e
 ### MPIEXEC
 Aurora uses the `mpiexec` provided by Cray's PALS package. Its path can be found by querying the system, e.g., `which mpiexec`.
 
-## CPU Collective Tuning
+## Tuning
 
-Aurora's setup script works out-of-the-box for CPU tuning on Aurora.
+Aurora's setup script works out-of-the-box for CPU and GPU tuning on Aurora.
 
 ### Setup
 
 Ensure that the dependencies are loaded in your environment, then run `setup.py`:
+
+#### __For GPU Tuning:__
+```
+python3 setup.py $MPICH_ROOT aurora_xpu --launcher_path $(which mpiexec)
+```
+
+#### __For CPU Tuning:__
 ```
 python3 setup.py $MPICH_ROOT aurora --launcher_path $(which mpiexec)
 ```
@@ -114,13 +121,10 @@ mpiexec \
     ...
 ```
 
-## GPU Collective Tuning
+## CPU vs. GPU Collective Tuning
 
-GPU-based tuning on Aurora is now supported out-of-the-box!
-The only change compared to CPU-based tuning is setting the system name as `aurora_xpu` instead of `aurora` when invoking `setup.py`.
-For example:
-```
-python3 setup.py $MPICH_ROOT aurora_xpu --launcher_path $(which mpiexec)
-```
+CPU and GPU-based tuning on Aurora are both supported out-of-the-box!
+The only change is using `aurora_cpu` or `aurora_xpu` for the system name when invoking `setup.py`.
+See the examples in the previous section.
 
 Happy tuning!
