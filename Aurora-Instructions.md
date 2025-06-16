@@ -12,7 +12,7 @@ ACCLAiM has been tested on Aurora with recent Python3 versions.
 
 We recommend loading Python using the module system, such as:
 ```
-module load python/3.10.13
+module load python
 ```
 To install ACCLAiM's Python dependencies on Aurora, we recommend setting up a local virtual environment.
 For example, you can go to ACCLAiM's root directory and run `python3 -m venv .venv` to setup a virtual environment using `pip`.
