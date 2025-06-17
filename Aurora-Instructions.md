@@ -18,8 +18,6 @@ To install ACCLAiM's Python dependencies on Aurora, we recommend setting up a lo
 For example, you can go to ACCLAiM's root directory and run `python3 -m venv .venv` to setup a virtual environment using `pip`.
 To use the virtual environment, activate it (`source .venv/bin/activate`) and install the required packages listed in the README (`pip install -r requirements.txt`).
 
-After setting up a virtual environment, 
-
 ### MPICH
 MPICH is the default MPI implementation on Aurora, so you do not have to build/install it separately.
 If you wish to do so anyways, please follow the instructions found [here](https://github.com/pmodels/mpich/wiki/Using-MPICH-on-Aurora@ALCF).
