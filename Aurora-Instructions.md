@@ -119,12 +119,6 @@ mpiexec \
     ...
 ```
 
-## CPU vs. GPU Collective Tuning
-
-CPU and GPU-based tuning on Aurora are both supported out-of-the-box!
-The only change is using `aurora_cpu` or `aurora_xpu` for the system name when invoking `setup.py`.
-See the examples in the previous section.
-
 ## CH4 Collective Tuning
 
 Aurora uses the CH4 device in MPICH for its transport layer, which includes an additional layer of collective algorithms and tuning opportunities!
@@ -153,5 +147,12 @@ mpiexec \
     ...
 ``` 
 The only modification from the standard tuning protocol is to use `gen_config_single_ch4` instead of `gen_config_single` in the `make` command, and `MPIR_CVAR_CH4_COLL_SELECTION_TUNING_JSON_FILE` to pass the .json to MPICH.
+
+## CPU vs. GPU Collective Tuning
+
+CPU and GPU-based tuning on Aurora are both supported out-of-the-box!
+The only change is using `aurora_cpu` or `aurora_xpu` for the system name when invoking `setup.py`.
+See the examples in the previous section.
+
 
 Happy tuning!
